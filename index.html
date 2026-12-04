@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gold Silver">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<title>Gold & Silver Tracker India</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1218;--panel:#17232d;--muted:#a7b6c0;--text:#f4f7fa;--gold:#e8c66a;--silver:#cbd5df;--green:#54d6a0;--red:#ff8585}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#1b2934,#0b1117 60%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:680px;margin:auto;padding:22px 15px 38px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:12px;letter-spacing:1.7px;color:var(--muted)}
+.pill{border:1px solid #40515e;border-radius:30px;padding:7px 10px;color:#d6e0e7;font-size:11px}
+h1{font-size:25px;margin:8px 0 4px}
+.intro{color:var(--muted);font-size:13px;margin-bottom:16px}
+.card{background:rgba(23,35,45,.96);border:1px solid #2b3b47;border-radius:19px;padding:17px;margin:12px 0;box-shadow:0 12px 30px #0003}
+.metaltitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.metaltitle h2{font-size:18px;margin:0}
+.tag{font-size:11px;color:var(--muted)}
+.price{font-size:35px;font-weight:760;letter-spacing:-1px;margin:4px 0}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.mini{background:#101a22;border-radius:13px;padding:12px;min-width:0}
+.mini span{display:block;color:var(--muted);font-size:11px}
+.mini strong{display:block;font-size:18px;margin-top:5px;overflow-wrap:anywhere}
+.gold .metaltitle h2{color:var(--gold)}
+.silver .metaltitle h2{color:var(--silver)}
+input,select,button{font:inherit;border-radius:11px;border:1px solid #40515e;padding:12px;background:#0f1921;color:var(--text);width:100%}
+button{background:#d7e0e7;color:#101820;font-weight:700;border:0;cursor:pointer;margin-top:9px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{font-size:12px;color:var(--muted);margin-top:10px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.charge{margin-top:12px}
+.charge label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #2b3b47;font-size:13px}
+.result-row span:first-child{color:var(--muted)}
+.result-row strong{text-align:right}
+.total{background:#101a22;border-radius:13px;padding:15px;margin-top:12px}
+.total span{display:block;color:var(--muted);font-size:12px}
+.total strong{display:block;font-size:26px;margin-top:5px}
+.footer{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:20px 4px}
+@media(max-width:390px){.price{font-size:30px}.mini strong{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div class="brand">PERSONAL MARKET WATCH</div>
+<div class="pill">INDIA · INR ₹</div>
+</div>
+
+<h1>Gold & Silver Tracker</h1>
+<div class="intro">Live indicative buy rates · 24K gold and 999 silver</div>
+
+<section class="card gold">
+<div class="metaltitle"><h2>Gold 24K</h2><div class="tag">INR / GRAM</div></div>
+<div class="price" id="goldGram">₹ —</div>
+<div class="muted" id="goldKg">Per 10g: — · Per kg: —</div>
+<div class="grid">
+<div class="mini"><span>24-hour change</span><strong id="goldChange">—</strong></div>
+<div class="mini"><span>100g value incl. 3% GST</span><strong id="gold100">—</strong></div>
+</div>
+</section>
+
+<section class="card silver">
+<div class="metaltitle"><h2>Silver 999</h2><div class="tag">INR / GRAM</div></div>
+<div class="price" id="silverGram">₹ —</div>
+<div class="muted" id="silverKg">Per 10g: — · Per kg: —</div>
+<div class="grid">
+<div class="mini"><span>24-hour change</span><strong id="silverChange">—</strong></div>
+<div class="mini"><span>100g value incl. 3% GST</span><strong id="silver100">—</strong></div>
+</div>
+</section>
+
+<section class="card">
+<h2 style="font-size:17px;margin:0 0 12px">My buying alerts</h2>
+<div class="row">
+<div>
+<div class="muted" style="margin-bottom:6px">Gold target ₹/gram</div>
+<input id="goldTarget" type="number" min="1" placeholder="e.g. 12000">
+</div>
+<div>
+<div class="muted" style="margin-bottom:6px">Silver target ₹/kg</div>
+<input id="silverTarget" type="number" min="1" placeholder="e.g. 150000">
+</div>
+</div>
+<button id="save">Save targets</button>
+<div class="status" id="alerts">Set your target prices to get an alert while the app is open.</div>
+</section>
+
+<section class="card">
+<h2 style="font-size:17px;margin:0 0 12px">Custom weight calculator</h2>
+<div class="row">
+<div>
+<div class="muted" style="margin-bottom:6px">Metal</div>
+<select id="calcMetal">
+<option value="silver">Silver 999</option>
+<option value="gold">Gold 24K</option>
+</select>
+</div>
+<div>
+<div class="muted" style="margin-bottom:6px">Weight</div>
+<input id="calcWeight" type="number" min="0.001" step="any" value="100" placeholder="Enter weight">
+</div>
+</div>
+
+<div class="charge">
+<label for="calcUnit">Weight unit</label>
+<select id="calcUnit">
+<option value="g">Grams (g)</option>
+<option value="kg">Kilograms (kg)</option>
+<option value="mg">Milligrams (mg)</option>
+</select>
+</div>
+
+<div class="charge">
+<label for="making">Making charges (₹)</label>
+<input id="making" type="number" min="0" step="any" value="0">
+</div>
+<div class="charge">
+<label for="premium">Dealer premium (₹)</label>
+<input id="premium" type="number" min="0" step="any" value="0">
+</div>
+<div class="charge">
+<label for="delivery">Delivery charges (₹)</label>
+<input id="delivery" type="number" min="0" step="any" value="0">
+</div>
+<div class="charge">
+<label for="other">Other charges (₹)</label>
+<input id="other" type="number" min="0" step="any" value="0">
+</div>
+<div class="charge">
+<label for="gstRate">GST rate (%)</label>
+<input id="gstRate" type="number" min="0" max="100" step="any" value="3">
+</div>
+
+<div class="total">
+<span>Metal value</span>
+<strong id="calcMetalValue">—</strong>
+</div>
+<div style="margin-top:12px">
+<div class="result-row"><span>Making charges</span><strong id="showMaking">—</strong></div>
+<div class="result-row"><span>Dealer premium</span><strong id="showPremium">—</strong></div>
+<div class="result-row"><span>GST estimate</span><strong id="showGst">—</strong></div>
+<div class="result-row"><span>Delivery charges</span><strong id="showDelivery">—</strong></div>
+<div class="result-row"><span>Other charges</span><strong id="showOther">—</strong></div>
+</div>
+<div class="total">
+<span>Estimated final amount</span>
+<strong id="calcTotal">—</strong>
+</div>
+<div class="muted" id="calcRate" style="margin-top:10px">Enter a weight to calculate from the latest loaded rate.</div>
+<div class="muted" style="margin-top:6px">GST is estimated on metal value, making charges and dealer premium. Actual GST treatment may differ on the seller's invoice.</div>
+</section>
+
+<section class="card">
+<div class="metaltitle"><h2>Latest update</h2><div class="tag">AUTO REFRESH</div></div>
+<div class="status" id="updated">Connecting to Indian price feed…</div>
+<button id="refresh">Refresh gold & silver prices</button>
+<div class="muted" style="margin-top:10px">Updates about every 2 minutes while the app is open. Both metals are shown in Indian rupees.</div>
+</section>
+
+<div class="footer">
+Source: OroPocket indicative buy-rate feed. This is a tradeable quote, not an MCX, IBJA or neutral spot benchmark. Buy rates exclude GST; estimates add GST and exclude jeweller premiums, making charges, delivery and other charges unless entered in the calculator.
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+let last=null;
+
+function showMetal(name,d){
+const p=Number(d.buy);
+const gst=Number(d.gst);
+const change=Number(d.change24h?.buy??0);
+$(name+'Gram').textContent=money(p);
+$(name+'Kg').textContent='Per 10g: '+money(p*10)+' · Per kg: '+money(p*1000);
+$(name+'Change').textContent=(change>0?'+':'')+change.toFixed(2)+'%';
+$(name+'Change').className=change>=0?'good':'bad';
+$(name+'100').textContent=money((p+gst)*100);
+}
+
+function checkTargets(d){
+const gt=Number(localStorage.getItem('gt')||0);
+const st=Number(localStorage.getItem('st')||0);
+const g=Number(d.gold.buy);
+const s=Number(d.silver.buy)*1000;
+let msgs=[];
+if(gt&&g<=gt)msgs.push('Gold target reached: '+money(g)+'/g');
+if(st&&s<=st)msgs.push('Silver target reached: '+money(s)+'/kg');
+$('alerts').textContent=msgs.length?msgs.join(' · '):'Waiting for your target prices.';
+if(msgs.length&&'Notification'in window&&Notification.permission==='granted'){
+new Notification('Metal price target reached',{body:msgs.join(' | ')});
+}
+}
+
+function updateCalculator(){
+const metal=$('calcMetal').value;
+const raw=Number($('calcWeight').value);
+const unit=$('calcUnit').value;
+const making=Math.max(0,Number($('making').value)||0);
+const premium=Math.max(0,Number($('premium').value)||0);
+const delivery=Math.max(0,Number($('delivery').value)||0);
+const other=Math.max(0,Number($('other').value)||0);
+const gstRate=Math.max(0,Number($('gstRate').value)||0);
+
+if(!last||!Number.isFinite(raw)||raw<=0){
+$('calcMetalValue').textContent='—';
+$('showMaking').textContent=money(making);
+$('showPremium').textContent=money(premium);
+$('showGst').textContent='—';
+$('showDelivery').textContent=money(delivery);
+$('showOther').textContent=money(other);
+$('calcTotal').textContent='—';
+$('calcRate').textContent='Enter a valid weight and wait for the latest price.';
+return;
+}
+
+const grams=unit==='kg'?raw*1000:(unit==='mg'?raw/1000:raw);
+const rate=Number(last[metal].buy);
+const metalValue=rate*grams;
+const taxableValue=metalValue+making+premium;
+const gst=taxableValue*gstRate/100;
+const total=taxableValue+gst+delivery+other;
+
+$('calcMetalValue').textContent=money(metalValue);
+$('showMaking').textContent=money(making);
+$('showPremium').textContent=money(premium);
+$('showGst').textContent=money(gst);
+$('showDelivery').textContent=money(delivery);
+$('showOther').textContent=money(other);
+$('calcTotal').textContent=money(total);
+$('calcRate').textContent=(metal==='gold'?'Gold 24K':'Silver 999')+' rate: '+money(rate)+'/g · Weight: '+grams.toLocaleString('en-IN')+' g';
+}
+
+['calcMetal','calcWeight','calcUnit','making','premium','delivery','other','gstRate'].forEach(id=>{
+$(id).addEventListener('input',updateCalculator);
+$(id).addEventListener('change',updateCalculator);
+});
+
+async function load(){
+$('updated').textContent='Fetching gold and silver prices…';
+try{
+const r=await fetch('/api/prices',{cache:'no-store'});
+if(!r.ok)throw Error('HTTP '+r.status+' from price connection');
+const j=await r.json();
+const d=j.data;
+if(!d?.gold?.buy||!d?.silver?.buy)throw Error('Price response did not include both metals');
+last=d;
+showMetal('gold',d.gold);
+showMetal('silver',d.silver);
+checkTargets(d);
+updateCalculator();
+$('updated').textContent='Prices updated: '+new Date(d.timestamp).toLocaleString('en-IN')+' · INR per gram';
+}catch(e){
+$('updated').textContent='Could not load prices: '+e.message+'. This app must be deployed on Netlify; opening the HTML file directly on your phone will not connect.';
+}
+}
+
+$('refresh').onclick=load;
+$('save').onclick=async()=>{
+const g=Number($('goldTarget').value);
+const s=Number($('silverTarget').value);
+if(g>0)localStorage.setItem('gt',g);
+else localStorage.removeItem('gt');
+if(s>0)localStorage.setItem('st',s);
+else localStorage.removeItem('st');
+if('Notification'in window&&Notification.permission==='default'){
+try{await Notification.requestPermission()}catch{}
+}
+$('alerts').textContent='Your targets have been saved on this phone.';
+if(last)checkTargets(last);
+};
+
+$('goldTarget').value=localStorage.getItem('gt')||'';
+$('silverTarget').value=localStorage.getItem('st')||'';
+
+if('serviceWorker'in navigator){
+addEventListener('load',()=>{
+navigator.serviceWorker.register('/sw.js').catch(error=>{
+console.log('Service worker registration failed:',error);
+});
+});
+}
+load();
+setInterval(load,120000);
+</script>
+</body>
+</html>
